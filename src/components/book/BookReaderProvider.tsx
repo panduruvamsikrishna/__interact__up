@@ -56,6 +56,18 @@ export const BookReaderProvider: React.FC<{ children: React.ReactNode }> = ({
   const [spreadIdx, setSpreadIdx] = useState(0);
   const [turnDir, setTurnDir] = useState<'next' | 'prev' | null>(null);
   const [turnSeq, setTurnSeq] = useState(0);
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobileView(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const openBook = useCallback(
     (
@@ -153,15 +165,15 @@ export const BookReaderProvider: React.FC<{ children: React.ReactNode }> = ({
           role="dialog"
           aria-modal="true"
           aria-label={activeBook.title}
-          className="fixed inset-0 z-[75] flex items-center justify-center overflow-hidden"
+          className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden p-3 sm:p-6"
         >
-          {/* Translucent dashboard dim (no heavy blur for smooth 60fps WebGL) */}
+          {/* Rich backdrop so page behind never bleeds through */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: phase === 'closing' ? 0 : 1 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.28 }}
             onClick={closeBook}
-            className="absolute inset-0 bg-[#171815]/36"
+            className="absolute inset-0 bg-[#171815]/68"
           />
 
           {isScrollPresentation ? (
@@ -177,8 +189,8 @@ export const BookReaderProvider: React.FC<{ children: React.ReactNode }> = ({
             </Suspense>
           ) : (
             <>
-              {/* 3D Hardcover Book (details rendered directly onto the 3D pages!) */}
-              {!prefersReducedMotion ? (
+              {/* Desktop/Tablet: 3D Hardcover Book. Mobile: Crystal-clear native HTML Book Page */}
+              {!prefersReducedMotion && !isMobileView ? (
                 <div className="pointer-events-none absolute inset-0 z-10">
                   <Suspense fallback={null}>
                     <ThreeBookCanvas
@@ -195,27 +207,119 @@ export const BookReaderProvider: React.FC<{ children: React.ReactNode }> = ({
                 </div>
               ) : (
                 reducedSpread && (
-                  <div className="relative z-20 mx-4 grid max-w-4xl gap-6 rounded-2xl border border-[rgba(23,24,21,0.14)] bg-[#FAF5EB] p-6 shadow-2xl md:grid-cols-2">
-                    <div>
-                      <p className="font-mono-tech text-xs font-semibold text-[#7957E8]">
+                  <motion.div
+                    initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                    animate={{
+                      opacity: phase === 'closing' ? 0 : 1,
+                      y: phase === 'closing' ? 14 : 0,
+                      scale: phase === 'closing' ? 0.96 : 1,
+                    }}
+                    transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                    onAnimationComplete={() => {
+                      if (phase === 'opening') handleOpened();
+                      else if (phase === 'closing') handleClosed();
+                    }}
+                    onClick={(e) => e.stopPropagation()}
+                    className={`relative z-20 mx-auto flex max-h-[76dvh] w-full max-w-4xl flex-col overflow-y-auto overscroll-contain rounded-2xl border-[6px] bg-[#FAF5EB] p-5 text-[#171815] shadow-2xl md:grid md:grid-cols-2 md:gap-6 md:p-7 ${
+                      activeBook.accent === 'secondary'
+                        ? 'border-[#B8E6CF]'
+                        : activeBook.accent === 'blue'
+                        ? 'border-[#F4DC9B]'
+                        : 'border-[#DCCBFF]'
+                    }`}
+                  >
+                    <div className="border-b border-[#171815]/10 pb-5 md:border-b-0 md:border-r md:pb-0 md:pr-6">
+                      <p className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[#6D4AFF]">
                         {reducedSpread.left.kicker}
                       </p>
-                      <h2 className="mt-2 font-display text-2xl font-semibold text-[#171815]">
+                      <h2 className="mt-1.5 font-display text-xl font-bold leading-snug text-[#171815] sm:text-2xl">
                         {reducedSpread.left.heading}
                       </h2>
-                      <p className="mt-3 text-sm text-[#4A4943]">
-                        {reducedSpread.left.body[0]}
-                      </p>
+                      <div className="mt-3 space-y-2.5 text-[13px] leading-relaxed text-[#3A3934]">
+                        {reducedSpread.left.body.map((para, i) => (
+                          <p key={i}>{para}</p>
+                        ))}
+                      </div>
+                      {reducedSpread.left.bullets && reducedSpread.left.bullets.length > 0 && (
+                        <ul className="mt-3 space-y-1.5 text-[12.5px] text-[#3A3934]">
+                          {reducedSpread.left.bullets.map((b, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6D4AFF]" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {reducedSpread.left.quote && (
+                        <blockquote className="mt-4 rounded-xl border-l-2 border-[#6D4AFF] bg-white/75 px-3.5 py-2.5 text-xs italic text-[#3A3934]">
+                          {reducedSpread.left.quote}
+                        </blockquote>
+                      )}
                     </div>
-                    <div>
-                      <p className="font-mono-tech text-xs text-[#77766F]">
+
+                    <div className="pt-5 md:pt-0">
+                      <p className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[#77766F]">
                         {reducedSpread.right.kicker}
                       </p>
-                      <h3 className="mt-2 font-display text-xl font-medium text-[#171815]">
+                      <h3 className="mt-1.5 font-display text-lg font-bold leading-snug text-[#171815] sm:text-xl">
                         {reducedSpread.right.heading}
                       </h3>
+                      {reducedSpread.right.stats && reducedSpread.right.stats.length > 0 && (
+                        <div className="mt-3 grid grid-cols-2 gap-2.5">
+                          {reducedSpread.right.stats.map((m) => (
+                            <div
+                              key={m.label}
+                              className="rounded-xl border border-[#171815]/10 bg-white/80 p-3"
+                            >
+                              <p className="font-display text-base font-bold text-[#171815]">
+                                {m.value}
+                              </p>
+                              <p className="mt-0.5 text-[10px] text-[#55544E]">
+                                {m.label}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {reducedSpread.right.highlights && reducedSpread.right.highlights.length > 0 && (
+                        <ul className="mt-3 space-y-1.5 text-[12.5px] text-[#3A3934]">
+                          {reducedSpread.right.highlights.map((h, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3FB874]" />
+                              <span>{h}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {reducedSpread.right.timeline && reducedSpread.right.timeline.length > 0 && (
+                        <div className="mt-3 space-y-2">
+                          {reducedSpread.right.timeline.map((t) => (
+                            <div
+                              key={t.step}
+                              className="rounded-xl border border-[#171815]/10 bg-white/80 p-3"
+                            >
+                              <p className="text-[11px] font-bold text-[#171815]">
+                                {t.step}
+                              </p>
+                              <p className="mt-0.5 text-[11px] leading-snug text-[#55544E]">
+                                {t.detail}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {reducedSpread.right.takeaway && (
+                        <div className="mt-3 rounded-xl border-l-2 border-[#3FB874] bg-white/80 px-3.5 py-2.5">
+                          <p className="font-mono-tech text-[9px] font-bold uppercase tracking-[0.1em] text-[#226B59]">
+                            {reducedSpread.right.takeaway.label}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-[#3A3934]">
+                            {reducedSpread.right.takeaway.text}
+                          </p>
+                        </div>
+                      )}
                     </div>
-                  </div>
+                  </motion.div>
                 )
               )}
 
@@ -226,7 +330,7 @@ export const BookReaderProvider: React.FC<{ children: React.ReactNode }> = ({
                 animate={{ opacity: phase === 'closing' ? 0 : 1, scale: 1 }}
                 onClick={closeBook}
                 aria-label="Close book"
-                className="fixed right-6 top-6 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(23,24,21,0.16)] bg-[#FAF8F4]/95 text-[#171815] shadow-md backdrop-blur-md transition-colors hover:bg-[#171815] hover:text-white"
+                className="fixed right-4 top-4 z-[90] flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(23,24,21,0.16)] bg-[#FAF8F4] text-[#171815] shadow-lg transition-colors hover:bg-[#171815] hover:text-white sm:right-6 sm:top-6"
               >
                 <X className="h-4 w-4" />
               </motion.button>

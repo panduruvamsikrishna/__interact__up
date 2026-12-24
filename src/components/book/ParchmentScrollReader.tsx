@@ -18,21 +18,21 @@ const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 const WoodenRoller: React.FC<{ side: 'left' | 'right' }> = ({ side }) => (
   <div
     aria-hidden="true"
-    className="relative z-30 flex w-14 shrink-0 flex-col items-center justify-between select-none sm:w-18"
+    className="relative z-30 flex w-6 shrink-0 flex-col items-center justify-between select-none sm:w-16"
   >
     {/* Top Ornate Turned Wooden Finial with Brass Rings */}
     <div className="flex flex-col items-center">
-      <div className="h-3.5 w-5 rounded-t-full bg-gradient-to-r from-[#341A0B] via-[#B27745] to-[#2B1408] shadow-sm sm:h-4 sm:w-6" />
-      <div className="h-2.5 w-9 rounded-full border border-[#E5C17A]/75 bg-gradient-to-r from-[#7A521D] via-[#F0CE86] to-[#654214] shadow-xs sm:w-11" />
-      <div className="h-3.5 w-11 rounded-full border border-[#C89B54]/70 bg-gradient-to-r from-[#4B2914] via-[#A97142] to-[#341A0B] shadow-md sm:w-14" />
-      <div className="h-2.5 w-10 bg-gradient-to-r from-[#8E652B] via-[#E8C57B] to-[#6E4A1B] sm:w-12" />
+      <div className="h-2.5 w-3 rounded-t-full bg-gradient-to-r from-[#341A0B] via-[#B27745] to-[#2B1408] shadow-sm sm:h-4 sm:w-6" />
+      <div className="h-1.5 w-5 rounded-full border border-[#E5C17A]/75 bg-gradient-to-r from-[#7A521D] via-[#F0CE86] to-[#654214] shadow-xs sm:h-2.5 sm:w-11" />
+      <div className="h-2 w-6 rounded-full border border-[#C89B54]/70 bg-gradient-to-r from-[#4B2914] via-[#A97142] to-[#341A0B] shadow-md sm:h-3.5 sm:w-14" />
+      <div className="h-1.5 w-5 bg-gradient-to-r from-[#8E652B] via-[#E8C57B] to-[#6E4A1B] sm:h-2.5 sm:w-12" />
     </div>
 
-    {/* Broad Cylindrical Wooden Stick + Broad Rolled Parchment Cylinder */}
+    {/* Broad Cylindrical Wooden Stick + Rolled Parchment Cylinder */}
     <div className="relative flex w-full flex-1 items-stretch justify-center">
       {side === 'right' && (
         <div
-          className="my-2 w-6 rounded-l-lg border-y border-l border-[#9A7140]/60 shadow-inner sm:w-8"
+          className="my-1.5 w-2 rounded-l-lg border-y border-l border-[#9A7140]/60 shadow-inner sm:my-2 sm:w-7"
           style={{
             background:
               'linear-gradient(90deg, #C49B63 0%, #F4E6C8 38%, #DFBE8A 75%, #9B713D 100%)',
@@ -40,10 +40,10 @@ const WoodenRoller: React.FC<{ side: 'left' | 'right' }> = ({ side }) => (
         />
       )}
       <div
-        className={`w-7 flex-1 sm:w-9 ${
+        className={`w-3.5 flex-1 sm:w-9 ${
           side === 'left'
-            ? 'shadow-[6px_0_20px_rgba(23,14,6,0.44)]'
-            : 'shadow-[-6px_0_20px_rgba(23,14,6,0.44)]'
+            ? 'shadow-[4px_0_16px_rgba(23,14,6,0.4)]'
+            : 'shadow-[-4px_0_16px_rgba(23,14,6,0.4)]'
         }`}
         style={{
           background:
@@ -54,7 +54,7 @@ const WoodenRoller: React.FC<{ side: 'left' | 'right' }> = ({ side }) => (
       />
       {side === 'left' && (
         <div
-          className="my-2 w-6 rounded-r-lg border-y border-r border-[#9A7140]/60 shadow-inner sm:w-8"
+          className="my-1.5 w-2 rounded-r-lg border-y border-r border-[#9A7140]/60 shadow-inner sm:my-2 sm:w-7"
           style={{
             background:
               'linear-gradient(90deg, #9B713D 0%, #DFBE8A 25%, #F4E6C8 62%, #C49B63 100%)',
@@ -65,10 +65,10 @@ const WoodenRoller: React.FC<{ side: 'left' | 'right' }> = ({ side }) => (
 
     {/* Bottom Ornate Turned Wooden Finial with Brass Rings */}
     <div className="flex flex-col items-center">
-      <div className="h-2.5 w-10 bg-gradient-to-r from-[#8E652B] via-[#E8C57B] to-[#6E4A1B] sm:w-12" />
-      <div className="h-3.5 w-11 rounded-full border border-[#C89B54]/70 bg-gradient-to-r from-[#4B2914] via-[#A97142] to-[#341A0B] shadow-md sm:w-14" />
-      <div className="h-2.5 w-9 rounded-full border border-[#E5C17A]/75 bg-gradient-to-r from-[#7A521D] via-[#F0CE86] to-[#654214] shadow-xs sm:w-11" />
-      <div className="h-3.5 w-5 rounded-b-full bg-gradient-to-r from-[#341A0B] via-[#B27745] to-[#2B1408] shadow-sm sm:h-4 sm:w-6" />
+      <div className="h-1.5 w-5 bg-gradient-to-r from-[#8E652B] via-[#E8C57B] to-[#6E4A1B] sm:h-2.5 sm:w-12" />
+      <div className="h-2 w-6 rounded-full border border-[#C89B54]/70 bg-gradient-to-r from-[#4B2914] via-[#A97142] to-[#341A0B] shadow-md sm:h-3.5 sm:w-14" />
+      <div className="h-1.5 w-5 rounded-full border border-[#E5C17A]/75 bg-gradient-to-r from-[#7A521D] via-[#F0CE86] to-[#654214] shadow-xs sm:h-2.5 sm:w-11" />
+      <div className="h-2.5 w-3 rounded-b-full bg-gradient-to-r from-[#341A0B] via-[#B27745] to-[#2B1408] shadow-sm sm:h-4 sm:w-6" />
     </div>
   </div>
 );
@@ -177,7 +177,7 @@ export const ParchmentScrollReader: React.FC<ParchmentScrollReaderProps> = ({
   return (
     <div
       onClick={onRequestClose}
-      className="relative z-20 flex h-full w-full cursor-pointer items-center justify-center px-3 py-6 sm:px-6 sm:py-10"
+      className="relative z-20 flex h-full w-full cursor-pointer items-center justify-center px-2.5 py-10 sm:px-6 sm:py-10"
     >
       {/* Stage: glides from clicked icon -> center before unrolling; rolls to middle first, then slowly merges into respective icon */}
       <motion.div
@@ -228,7 +228,7 @@ export const ParchmentScrollReader: React.FC<ParchmentScrollReaderProps> = ({
               }
         }
         onClick={(e) => e.stopPropagation()}
-        className="relative flex h-[min(84vh,720px)] w-full max-w-[920px] items-stretch justify-center will-change-transform"
+        className="relative flex h-[min(78dvh,720px)] w-full max-w-[920px] items-stretch justify-center will-change-transform"
       >
         {/* Left Wooden Roller (Opens outward from center -> left; Rolls back left -> center on close) */}
         <motion.div

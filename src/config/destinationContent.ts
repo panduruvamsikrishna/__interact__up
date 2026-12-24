@@ -58,7 +58,7 @@ export const DESTINATION_CONTENT: Record<string, DestinationContent> = {
     eyebrow: 'National Student Collective',
     headline: 'A Space Where Students Connect, Practice & Lead',
     description:
-      'Home Lounge is the main hub for campus initiatives, peer circles, speaking sessions, and national student programs across InteractUp.',
+      'InteractUp brings students together across campuses so no one has to grow alone. Home Lounge is the main hub for campus initiatives, peer circles, speaking sessions, and national student programs.',
     primaryAction: 'Explore Active Circles',
     layout: 'bento',
     tint: 'peach',
@@ -142,7 +142,7 @@ export const DESTINATION_CONTENT: Record<string, DestinationContent> = {
     eyebrow: 'Hands-On Labs',
     headline: 'Practical Immersion Studios & Live Workshops',
     description:
-      'Join interactive learning sessions where student cohorts work on AI systems, product design, and rapid prototyping together.',
+      'InteractUp bridges the gap between classroom theory and practical work. Join interactive learning sessions where student cohorts collaborate on AI systems, product design, and rapid prototyping together.',
     primaryAction: 'Join Next Studio',
     layout: 'split',
     tint: 'lavender',
@@ -227,7 +227,7 @@ export const DESTINATION_CONTENT: Record<string, DestinationContent> = {
     eyebrow: 'Open Mic & Debates',
     headline: 'Speak Booth: Open Practice for Student Speakers',
     description:
-      'Join live voice rooms, practice startup pitches, and debate ideas in a supportive space built for everyday communication.',
+      'InteractUp gives students a welcoming stage where every voice is heard and encouraged. Join live voice rooms, practice startup pitches, and debate ideas to build real everyday confidence.',
     primaryAction: 'Reserve Mic Slot',
     layout: 'editorial',
     tint: 'peach',
@@ -450,7 +450,7 @@ export const DESTINATION_CONTENT: Record<string, DestinationContent> = {
     eyebrow: 'Peer Discovery',
     headline: 'Find Project Partners Through Circle Matches',
     description:
-      'Interest-based matching pairs you with students who bring complementary skills for hackathons, research, and side projects.',
+      'InteractUp turns solo learners into collaborative teams by matching students across skills and campuses for hackathons, research, and side projects.',
     primaryAction: 'Update Match Profile',
     layout: 'split',
     tint: 'lavender',
@@ -704,7 +704,7 @@ export const DESTINATION_CONTENT: Record<string, DestinationContent> = {
     eyebrow: 'Student Ventures',
     headline: 'Startup Launch: From Campus Idea to Demo Day',
     description:
-      'An incubator track built for student founders, offering early user testing, alumni mentorship, and national showcase stages.',
+      'InteractUp stands beside student founders from their very first draft—offering early user testing, alumni mentorship, and national showcase stages to turn campus ideas into real ventures.',
     primaryAction: 'Submit Venture Deck',
     layout: 'bento',
     tint: 'mint',
@@ -789,7 +789,7 @@ export const DESTINATION_CONTENT: Record<string, DestinationContent> = {
     eyebrow: 'Shared Learning',
     headline: 'Mind Nutrients: Practical Frameworks for Clear Thinking',
     description:
-      'Short essays, mental models, and reflection prompts curated by senior fellows to support clarity, steady habits, and curiosity.',
+      'InteractUp fosters a culture where students lift each other up by sharing what they know—through short essays, mental models, and reflection prompts curated by senior fellows.',
     primaryAction: 'Browse Reading List',
     layout: 'editorial',
     tint: 'lavender',
