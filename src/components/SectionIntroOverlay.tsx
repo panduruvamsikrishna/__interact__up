@@ -360,7 +360,7 @@ export const SectionIntroOverlay: React.FC<SectionIntroOverlayProps> = ({
       role="status"
       aria-live="polite"
       aria-label={`${eyebrow} ${title}`}
-      className="pointer-events-auto absolute inset-0 z-30 flex items-center justify-center overflow-hidden px-6 py-10 sm:px-12"
+      className="pointer-events-auto fixed inset-0 z-50 flex h-dvh w-full items-center justify-center overflow-hidden px-5 py-8 sm:px-12 md:absolute md:h-auto md:z-30"
       style={{
         background: surfaceGradient ?? '#FAF8F4',
         transform,
@@ -371,7 +371,7 @@ export const SectionIntroOverlay: React.FC<SectionIntroOverlayProps> = ({
     >
       <div aria-hidden="true" className="vela-grain absolute inset-0" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center gap-8 text-center md:flex-row md:items-center md:justify-between md:text-left">
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center md:flex-row md:items-center md:justify-between md:gap-8 md:text-left">
         <div className="max-w-xl">
           <div
             className="inline-flex items-center gap-2 rounded-full border border-[rgba(23,24,21,0.12)] px-3.5 py-1.5"
@@ -386,7 +386,7 @@ export const SectionIntroOverlay: React.FC<SectionIntroOverlayProps> = ({
             </span>
           </div>
 
-          <h2 className="mt-5 font-display text-3xl leading-[1.02] font-medium tracking-[-0.03em] text-[#0D0D0C] sm:text-5xl">
+          <h2 className="mt-4 font-display text-2xl leading-[1.08] font-medium tracking-[-0.03em] text-[#0D0D0C] sm:mt-5 sm:text-5xl">
             {title}
           </h2>
 

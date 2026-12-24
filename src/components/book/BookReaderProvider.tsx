@@ -237,19 +237,19 @@ export const BookReaderProvider: React.FC<{ children: React.ReactNode }> = ({
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 12 }}
-                  className="fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-[rgba(23,24,21,0.14)] bg-[#FAF8F4]/95 px-4 py-2 shadow-lg backdrop-blur-md"
+                  className="fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[rgba(23,24,21,0.14)] bg-[#FAF8F4]/95 px-3.5 py-2 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4"
                 >
                   <button
                     type="button"
                     onClick={goPrev}
                     disabled={spreadIdx === 0}
-                    className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-[#171815] transition-colors hover:bg-[#171815] hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#171815]"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium text-[#171815] transition-colors hover:bg-[#171815] hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#171815]"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
                   </button>
 
-                  <span className="font-mono-tech text-[11px] font-medium text-[#55544E]">
+                  <span className="shrink-0 whitespace-nowrap font-mono-tech text-[11px] font-medium text-[#55544E]">
                     {spreadIdx + 1} / {activeBook.spreads.length}
                   </span>
 
@@ -257,7 +257,7 @@ export const BookReaderProvider: React.FC<{ children: React.ReactNode }> = ({
                     type="button"
                     onClick={goNext}
                     disabled={spreadIdx >= activeBook.spreads.length - 1}
-                    className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-[#171815] transition-colors hover:bg-[#171815] hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#171815]"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium text-[#171815] transition-colors hover:bg-[#171815] hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#171815]"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" />

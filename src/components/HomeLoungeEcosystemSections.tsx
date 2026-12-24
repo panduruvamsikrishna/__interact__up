@@ -300,10 +300,10 @@ export const HomeLoungeEcosystemSections: React.FC = () => {
           2. HANDS-ON LIVE PROJECTS BEYOND TEXTBOOKS (INTERACTIVE)
          ================================================================ */}
       <ScrollReveal>
-        <section id="home-live-projects" className="scroll-mt-24 surface-card rounded-[28px] p-7 sm:p-9">
-          <div className="grid gap-6 lg:grid-cols-[1.05fr_1.15fr]">
+        <section id="home-live-projects" className="scroll-mt-24 surface-card min-w-0 overflow-hidden rounded-[28px] p-5 sm:p-9">
+          <div className="grid min-w-0 gap-6 lg:grid-cols-[1.05fr_1.15fr]">
             {/* Left: Selected Track Details */}
-            <div className="flex flex-col justify-between">
+            <div className="flex min-w-0 flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(23,24,21,0.12)] bg-[#F5F0FF] px-3 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6D4AFF]">
@@ -379,20 +379,20 @@ export const HomeLoungeEcosystemSections: React.FC = () => {
                       'Opening Live Project Collaborations Form...'
                     )
                   }
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#171815] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.05em] text-white transition-colors hover:bg-[#6D4AFF]"
+                  className="inline-flex max-w-full items-center justify-center gap-2 rounded-xl bg-[#171815] px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#6D4AFF] sm:text-xs sm:tracking-[0.05em]"
                 >
                   <span>Apply for Live Project Collaborations</span>
                   <AnimatedActionIcon kind="arrow" size={12} />
                 </button>
-                <span className="inline-flex items-center gap-2 rounded-xl border border-[rgba(23,24,21,0.14)] bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.05em] text-[#171815]">
+                <span className="inline-flex items-center gap-2 rounded-xl border border-[rgba(23,24,21,0.14)] bg-white px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#171815] sm:text-xs sm:tracking-[0.05em]">
                   42 Active City Chapters
                 </span>
               </div>
             </div>
 
             {/* Right: Clickable Past & Active Live Project Tracks */}
-            <div>
-              <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-[#29253B]">
                   Past &amp; Active Live Project Tracks
                 </span>
@@ -412,17 +412,17 @@ export const HomeLoungeEcosystemSections: React.FC = () => {
                         playSound('tabSwitch');
                         setSelectedProjectId(track.id);
                       }}
-                      className={`flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all ${
+                      className={`flex w-full min-w-0 flex-col items-start gap-2 rounded-2xl border px-4 py-3 text-left transition-all sm:flex-row sm:items-center sm:justify-between sm:gap-3 ${
                         active
                           ? 'border-[#171815] bg-white shadow-[0_6px_18px_rgba(23,24,21,0.08)]'
                           : 'border-[var(--border-subtle)] bg-[#FFF8F5]/75 hover:border-[#9075E8]/45 hover:bg-white'
                       }`}
                     >
-                      <div className="min-w-0">
-                        <p className="truncate font-display text-sm font-bold text-[#171815]">
+                      <div className="min-w-0 w-full">
+                        <p className="font-display text-sm font-bold text-[#171815] sm:truncate">
                           {track.title}
                         </p>
-                        <p className="mt-0.5 truncate text-[11px] text-[#777386]">
+                        <p className="mt-0.5 text-[11px] leading-snug text-[#777386] sm:truncate">
                           {track.shortDesc}
                         </p>
                       </div>

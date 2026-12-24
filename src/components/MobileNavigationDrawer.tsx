@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LogIn, Menu, User, X } from 'lucide-react';
@@ -18,8 +18,40 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
   teamName,
 }) => {
   const [open, setOpen] = useState(false);
+  const [headerVisible, setHeaderVisible] = useState(true);
   const location = useLocation();
   const { playSound } = useSound();
+
+  // Hide mobile header on scroll down, immediately reveal on scroll up
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastY;
+        if (currentY <= 72) {
+          setHeaderVisible(true);
+        } else if (delta > 8) {
+          setHeaderVisible(false);
+        } else if (delta < -6) {
+          setHeaderVisible(true);
+        }
+        lastY = currentY;
+        ticking = false;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setHeaderVisible(true);
+  }, [location.pathname]);
 
   const currentDest =
     NAV_DESTINATIONS.find((d) =>
@@ -40,8 +72,17 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
 
   return (
     <div className="md:hidden">
-      {/* Top Mobile Header */}
-      <header className="glass-panel sticky top-0 z-30 flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
+      {/* Spacer so content starts below fixed header */}
+      <div aria-hidden="true" className="h-[65px]" />
+
+      {/* Top Mobile Header — hides on scroll down, reveals on scroll up */}
+      <header
+        style={{
+          transform: headerVisible || open ? 'translate3d(0, 0, 0)' : 'translate3d(0, -100%, 0)',
+          transition: 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+        className="glass-panel fixed inset-x-0 top-0 z-40 flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3 will-change-transform"
+      >
         <BrandEmblem size="sm" showWordmark />
 
         <div className="flex items-center gap-2">

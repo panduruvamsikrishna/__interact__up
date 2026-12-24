@@ -579,11 +579,18 @@ export const ThreeBookCanvas: React.FC<ThreeBookCanvasProps> = ({
 
       const width = container.clientWidth || window.innerWidth;
       const height = container.clientHeight || window.innerHeight;
-      const isNarrow = width < 768;
+      const getBaseCamZ = (w: number, h: number) => {
+        const aspect = w / Math.max(1, h);
+        if (aspect < 0.6) return 16.5;
+        if (aspect < 0.8) return 13.8;
+        if (w < 768) return 10.8;
+        return 6.4;
+      };
+      let currentBaseCamZ = getBaseCamZ(width, height);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-      camera.position.set(0, 0.08, isNarrow ? 9.4 : 6.4);
+      camera.position.set(0, 0.08, currentBaseCamZ);
 
       renderer = new THREE.WebGLRenderer({
         alpha: true,
@@ -841,7 +848,7 @@ export const ThreeBookCanvas: React.FC<ThreeBookCanvasProps> = ({
         const targetCamY = baseCamY + pointer.y * 0.26;
         camera.position.x += (targetCamX - camera.position.x) * 0.065;
         camera.position.y += (targetCamY - camera.position.y) * 0.065;
-        camera.position.z += ((isNarrow ? 9.4 : 6.4) + (1 - sweepP) * 0.8 - camera.position.z) * 0.065;
+        camera.position.z += (currentBaseCamZ + (1 - sweepP) * 0.8 - camera.position.z) * 0.065;
         camera.lookAt(0, 0, 0);
 
         if (curPhase === 'opening' || curPhase === 'open') {
@@ -945,7 +952,8 @@ export const ThreeBookCanvas: React.FC<ThreeBookCanvasProps> = ({
         const w = container.clientWidth || window.innerWidth;
         const h = container.clientHeight || window.innerHeight;
         camera.aspect = w / h;
-        camera.position.z = w < 768 ? 9.4 : 6.4;
+        currentBaseCamZ = getBaseCamZ(w, h);
+        camera.position.z = currentBaseCamZ;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
       };

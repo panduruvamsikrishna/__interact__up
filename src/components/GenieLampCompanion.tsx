@@ -7,7 +7,17 @@ import { useSound } from '../controllers/SoundController';
 
 const LAMP_VISIBLE_MS = 10_000;
 const GENIE_SHOW_MS = 4_000;
+const GENIE_USED_KEY = 'interactup_genie_clicked_v1';
 const SMOOTH_EASE = [0.16, 1, 0.3, 1] as const;
+
+function hasUsedGenie(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(GENIE_USED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 const GENIE_SPARKLES = Array.from({ length: 18 }, (_, i) => {
   const angle = (i / 18) * Math.PI * 2;
@@ -44,9 +54,14 @@ export const GenieLampCompanion: React.FC = () => {
     }
   }, []);
 
-  // Show the golden lamp at the bottom-right for 10 seconds on every page / route visit
+  // Show the golden lamp only until the user clicks it once
   useEffect(() => {
     clearTimers();
+    if (hasUsedGenie()) {
+      setGenieOpen(false);
+      setLampVisible(false);
+      return;
+    }
     setGenieOpen(false);
     setLampVisible(true);
 
@@ -71,6 +86,11 @@ export const GenieLampCompanion: React.FC = () => {
     if (lampTimerRef.current) {
       window.clearTimeout(lampTimerRef.current);
       lampTimerRef.current = null;
+    }
+    try {
+      window.localStorage.setItem(GENIE_USED_KEY, '1');
+    } catch {
+      // Ignore storage errors
     }
     playSound('genieAppear');
     setGenieOpen(true);
